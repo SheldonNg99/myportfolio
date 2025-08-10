@@ -50,6 +50,7 @@ src/
       Ocean.tsx
       Shark.tsx
     PortfolioContent.tsx
+    ProjectsContent.tsx
   App.tsx
   index.css
   main.tsx
@@ -161,7 +162,7 @@ export default function Shark() {
   const velocity = useRef(new THREE.Vector3(0.05, 0, 0)) // initial forward speed
   const targetDirection = useRef(new THREE.Vector3(-1, 0, 0))
   const turning = useRef(false)
-  const [isMobile, setIsMobile] = useState(false)
+  const [, setIsMobile] = useState(false)
 
   // Temp objects to avoid allocations
   const tmpMatrix = useRef(new THREE.Matrix4())
@@ -314,6 +315,7 @@ useGLTF.preload('/models/shark.glb')
 <file path="src/components/PortfolioContent.tsx">
 // src/components/PortfolioContent.tsx
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 export default function PortfolioContent() {
   const [isMobile, setIsMobile] = useState(false)
@@ -327,33 +329,42 @@ export default function PortfolioContent() {
 
   return (
     <div
-      className="fixed top-0 left-0 w-screen h-screen text-white pointer-events-none flex items-center z-10 px-32 lg:px-16 md:px-12 sm:px-8"
+      className={`
+        fixed top-0 left-0 w-screen h-screen text-white pointer-events-none 
+        flex ${isMobile ? 'items-start pt-6' : 'items-center'} 
+        z-10 px-4 sm:px-6 md:px-8
+      `}
       style={{
         backgroundColor: 'rgba(0, 30, 60, 0.3)',
         backdropFilter: 'blur(1px)'
       }}
     >
-      <div className="pointer-events-auto max-w-4xl">
-        {/* Optimized name with better hierarchy */}
-        <h1 className="text-3xl md:text-5xl font-bold mb-2 drop-shadow-lg tracking-tight">
+      <div
+        className={`
+          pointer-events-auto w-full max-w-4xl 
+          ${isMobile ? 'max-h-full overflow-y-auto pb-6' : ''}
+        `}
+      >
+      <div className="pointer-events-auto w-full max-w-4xl">
+        {/* Name */}
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2 drop-shadow-lg tracking-tight break-words">
           Kai
         </h1>
-        
-        {/* Accurate role reflecting your experience */}
-        <h2 className="text-xl md:text-2xl font-medium opacity-90 mb-3 text-blue-200">
+
+        {/* Role */}
+        <h2 className="text-lg sm:text-xl md:text-2xl font-medium opacity-90 mb-4 text-blue-200">
           Full-Stack Engineer • React • Web3
         </h2>
-        
-        {/* Real value proposition based on your background */}
-        <p className="text-base md:text-lg opacity-90 leading-relaxed mb-8 max-w-prose">
-          <span className="font-semibold text-blue-200">3+ years</span> building scalable web applications 
-          and ERP systems for <span className="font-semibold">Japanese and international clients</span>. 
-          Specialized in React frontends, backend integration, and emerging Web3 technologies with 
-          <span className="font-semibold text-blue-200"> bilingual client communication</span> capabilities.
+
+        {/* Description */}
+        <p className="text-sm sm:text-base md:text-lg opacity-90 leading-relaxed mb-6 md:mb-8 max-w-prose">
+          Full-Stack Engineer building React applications for Japanese clients and ERP systems across multiple industries. 
+          <span className="font-semibold text-blue-200"> 3+ years experience</span> in frontend development, Finance/Sales modules, 
+          and system automation.
         </p>
 
-        {/* Real achievement highlights based on your experience */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8 text-sm">
+        {/* Stats */}
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4 mb-6 md:mb-8 text-sm">
           <div className="bg-white/10 rounded-lg p-3 border border-white/20">
             <div className="font-bold text-lg text-blue-200">3+</div>
             <div className="opacity-90">Years Experience</div>
@@ -362,93 +373,220 @@ export default function PortfolioContent() {
             <div className="font-bold text-lg text-blue-200">Multiple</div>
             <div className="opacity-90">ERP Modules</div>
           </div>
-          <div className="bg-white/10 rounded-lg p-3 border border-white/20 col-span-2 md:col-span-1">
+          <div className="bg-white/10 rounded-lg p-3 border border-white/20 col-span-1 xs:col-span-2 sm:col-span-1">
             <div className="font-bold text-lg text-blue-200">4</div>
             <div className="opacity-90">Languages - [JP/CN/MY/EN]</div>
           </div>
         </div>
 
-        {/* Tech stack reflecting your actual skills */}
-        <div className="mb-10">
-          <h3 className="text-sm font-semibold opacity-70 mb-3 uppercase tracking-wider">
-            Technical Expertise
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <div className="text-xs opacity-60 mb-2">Frontend & Modern Web</div>
-              <div className="flex flex-wrap gap-1">
-                {['React', 'JavaScript', 'TypeScript', 'Mobile-Responsive'].map(skill => (
-                  <span
-                    key={skill}
-                    className="px-3 py-1 bg-blue-500/20 rounded-full border border-blue-400/30 text-xs font-medium"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div>
-              <div className="text-xs opacity-60 mb-2">Backend & Systems</div>
-              <div className="flex flex-wrap gap-1">
-                {['SQL', 'PHP', 'REST APIs', 'ERP Systems'].map(skill => (
-                  <span
-                    key={skill}
-                    className="px-3 py-1 bg-green-500/20 rounded-full border border-green-400/30 text-xs font-medium"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-          
-          {/* Web3 focus area */}
-          <div className="mt-4">
-            <div className="text-xs opacity-60 mb-2">Web3 & Emerging Tech</div>
-            <div className="flex flex-wrap gap-1">
-              {['Solidity', 'Smart Contracts', 'DeFi Data', 'Web3 Integration'].map(skill => (
-                <span
-                  key={skill}
-                  className="px-3 py-1 bg-purple-500/20 rounded-full border border-purple-400/30 text-xs font-medium"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Industry experience */}
-          <div className="mt-4">
-            <div className="text-xs opacity-60 mb-2">Industry Experience</div>
-            <div className="flex flex-wrap gap-1">
-              {['Manufacturing', 'Healthcare', 'Retail', 'Finance'].map(industry => (
-                <span
-                  key={industry}
-                  className="px-3 py-1 bg-yellow-500/15 rounded-full border border-yellow-400/30 text-xs font-medium"
-                >
-                  {industry}
-                </span>
-              ))}
-            </div>
-          </div>
+        {/* Skills */}
+        <div className="mb-8 md:mb-10 space-y-4">
+          <SkillSection
+            title="Frontend & Modern Web"
+            items={['React', 'JavaScript', 'TypeScript', 'Mobile-Responsive']}
+            color="blue"
+          />
+          <SkillSection
+            title="Backend & Systems"
+            items={['SQL', 'PHP', 'REST APIs', 'ERP Systems']}
+            color="green"
+          />
+          <SkillSection
+            title="Web3 & Emerging Tech"
+            items={['Solidity', 'Smart Contracts', 'DeFi Data', 'Web3 Integration']}
+            color="purple"
+          />
+          <SkillSection
+            title="Industry Experience"
+            items={['Manufacturing', 'Healthcare', 'Retail', 'Finance']}
+            color="yellow"
+          />
         </div>
 
-        {/* CTAs tailored to your goals */}
-        <div className="flex flex-col md:flex-row gap-4">
-          <button className="px-8 py-4 rounded-full border-2 border-blue-400/60 bg-blue-500/20 hover:bg-blue-500/30 hover:-translate-y-0.5 transition-all duration-300 font-medium">
+        {/* Buttons */}
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 md:gap-4">
+          <Link 
+            to="/projects"
+            className="px-6 py-3 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 rounded-full border-2 border-blue-400/60 bg-blue-500/20 hover:bg-blue-500/30 hover:-translate-y-0.5 transition-all duration-300 font-medium text-sm md:text-base text-center"
+          >
             View Projects
-          </button>
-          <button className="px-8 py-4 rounded-full border-2 border-purple-400/60 bg-purple-500/15 hover:bg-purple-500/25 hover:-translate-y-0.5 transition-all duration-300">
-            Web3 Portfolio
-          </button>
-          <button className="px-8 py-4 rounded-full border-2 border-green-400/40 bg-green-500/10 hover:bg-green-500/20 hover:-translate-y-0.5 transition-all duration-300">
+          </Link>
+          <a 
+            href="mailto:kaijinng@gmail.com"
+            className="px-6 py-3 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 rounded-full border-2 border-green-400/40 bg-green-500/10 hover:bg-green-500/20 hover:-translate-y-0.5 transition-all duration-300 text-sm md:text-base text-center"
+          >
             Contact
-          </button>
+          </a>
         </div>
 
-        {/* Updated availability info */}
-        <div className="mt-8 text-xs opacity-60">
+        {/* Footer */}
+        <div className="mt-6 md:mt-8 text-xs opacity-60">
           🌐 Open to remote Web3/crypto roles • Multilingual: CN | EN | MY | JP
+        </div>
+      </div>
+    </div>
+    </div>
+  )
+}
+
+function SkillSection({ title, items, color }: { title: string; items: string[]; color: string }) {
+  return (
+    <div>
+      <div className="text-xs opacity-60 mb-2">{title}</div>
+      <div className="flex flex-wrap gap-1">
+        {items.map(skill => (
+          <span
+            key={skill}
+            className={`px-2 sm:px-3 py-1 bg-${color}-500/20 rounded-full border border-${color}-400/30 text-xs font-medium`}
+          >
+            {skill}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+</file>
+
+<file path="src/components/ProjectsContent.tsx">
+import { Link } from 'react-router-dom'
+// src/components/ProjectsContent.tsx
+import { useState } from 'react'
+
+export default function ProjectsContent() {
+  const [selectedFilter, setSelectedFilter] = useState<string>('All')
+
+  const projects = [
+    {
+      title: 'Japanese Client Web Platform',
+      tech: 'React • TypeScript • Tailwind CSS',
+      description: 'Modern web application for Japanese market with localized UI/UX',
+      type: 'Confidential'
+    },
+    {
+      title: 'ERP Finance & Sales Modules',
+      tech: 'PHP • SQL • VB.NET',
+      description: 'Custom modules for manufacturing and healthcare companies',
+      type: 'Confidential'
+    },
+    {
+      title: 'Merukaji',
+      tech: 'Typescript • ChatGPT API • Youtube API',
+      description: 'Merukaji is a web application that helps users get key points from YouTube videos through AI-powered summarization',
+      type: 'Personal Project',
+      github: 'https://github.com/SheldonNg99/merukaji'
+    },
+    {
+      title: 'Intel Test Automation',
+      tech: 'Python • C++',
+      description: 'Automated THC test content generation for system validation',
+      type: 'Confidential'
+    },
+    {
+      title: 'Smart Contract Collection',
+      tech: 'Solidity • Hardhat • OpenZeppelin',
+      description: 'Various contracts for DeFi, NFTs, and token systems',
+      type: 'Personal Project',
+      github: 'https://github.com/yourusername/smart-contracts'
+    },
+    {
+      title: '3D Interactive Portfolio',
+      tech: 'React • Three.js • TypeScript',
+      description: 'This portfolio - 3D ocean environment showcase',
+      type: 'Personal Project',
+      github: 'https://github.com/yourusername/3d-portfolio'
+    }
+  ]
+
+  const filters = ['All', 'Personal Project', 'Confidential']
+  
+  const filteredProjects = selectedFilter === 'All' 
+    ? projects 
+    : projects.filter(p => p.type === selectedFilter)
+
+  return (
+    <div
+      className="fixed top-0 left-0 w-screen h-screen text-white pointer-events-none z-10 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-32"
+      style={{
+        backgroundColor: 'rgba(0, 30, 60, 0.3)',
+        backdropFilter: 'blur(1px)'
+      }}
+    >
+      <div className="pointer-events-auto max-w-4xl w-full h-full overflow-y-auto py-4 sm:py-6 md:py-8">
+        
+        {/* Header */}
+        <div className="mb-6">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2">Projects</h1>
+          <p className="text-sm md:text-base opacity-80 mb-4">
+            {projects.length} projects completed • React, ERP systems, and Web3 development
+          </p>
+        </div>
+
+        {/* Filter Buttons */}
+        <div className="flex flex-wrap gap-2 mb-6">
+          {filters.map(filter => (
+            <button
+              key={filter}
+              onClick={() => setSelectedFilter(filter)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                selectedFilter === filter
+                  ? 'bg-blue-500/30 border-2 border-blue-400/60'
+                  : 'bg-white/10 border-2 border-white/20 hover:bg-white/20'
+              }`}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
+
+        {/* Projects List */}
+        <div className="space-y-4 mb-8">
+          {filteredProjects.map((project, index) => (
+            <div key={index} className="bg-white/10 rounded-lg p-4 border border-white/20">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                <h3 className="text-lg font-bold">{project.title}</h3>
+                <span className={`text-xs px-3 py-1 rounded-full border w-fit ${
+                  project.type === 'Personal Project' 
+                    ? 'bg-green-500/20 border-green-400/30' 
+                    : 'bg-yellow-500/20 border-yellow-400/30'
+                }`}>
+                  {project.type === 'Confidential' ? '🔒 ' : ''}
+                  {project.type}
+                </span>
+              </div>
+              
+              <p className="text-sm opacity-80 mb-2">{project.description}</p>
+              
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                <div className="text-xs text-blue-200 mb-2 sm:mb-0">{project.tech}</div>
+                {project.github && (
+                  <a 
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs px-4 py-2 rounded-full border border-gray-400/60 bg-gray-500/20 hover:bg-gray-500/30 transition-all duration-300 w-fit"
+                  >
+                    View Code →
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Project Count */}
+        <div className="text-center text-sm opacity-60 mb-4">
+          Showing {filteredProjects.length} of {projects.length} projects
+        </div>
+
+        {/* Back Button */}
+        <div className="flex justify-center">
+          <Link 
+            to="/"
+            className="px-6 py-3 rounded-full border-2 border-white/30 bg-white/10 hover:bg-white/20 transition-all duration-300"
+            >
+            Back to Portfolio
+            </Link>
         </div>
       </div>
     </div>
@@ -458,19 +596,27 @@ export default function PortfolioContent() {
 
 <file path="src/App.tsx">
 // src/App.tsx
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Ocean from './components/3d/Ocean'
 import Shark from './components/3d/Shark'
 import PortfolioContent from './components/PortfolioContent'
+import ProjectsContent from './components/ProjectsContent'
 import './App.css'
 
 function App() {
   return (
-    <div className="h-screen w-screen">
-      <Ocean>
-        <Shark />
-      </Ocean>
-      <PortfolioContent />
-    </div>
+    <Router>
+      <div className="h-screen w-screen">
+        <Ocean>
+          <Shark />
+        </Ocean>
+        
+        <Routes>
+          <Route path="/" element={<PortfolioContent />} />
+          <Route path="/projects" element={<ProjectsContent />} />
+        </Routes>
+      </div>
+    </Router>
   )
 }
 
@@ -579,7 +725,33 @@ export default tseslint.config([
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React + TS</title>
+    
+    <!-- Updated title and meta tags -->
+    <title>Kai - Full-Stack Engineer | React & Web3 Developer</title>
+    <meta name="description" content="Kai - Full-Stack Engineer with 3+ years experience building scalable web applications and ERP systems. Specialized in React, Web3, and multilingual client communication." />
+    <meta name="keywords" content="Full-Stack Engineer, React Developer, Web3, JavaScript, TypeScript, ERP Systems, Multilingual Developer" />
+    <meta name="author" content="Kai" />
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kai - Full-Stack Engineer | React & Web3 Developer" />
+    <meta property="og:description" content="Full-Stack Engineer with 3+ years experience in React, Web3, and ERP systems. Open to remote opportunities." />
+    <meta property="og:url" content="https://your-domain.com" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kai - Full-Stack Engineer" />
+    <meta name="twitter:description" content="React & Web3 Developer with multilingual capabilities" />
+    
+    <!-- Performance and loading optimization -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Theme color for mobile browsers -->
+    <meta name="theme-color" content="#1e3a8a" />
+    
+    <!-- Prevent zoom on mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   </head>
   <body>
     <div id="root"></div>
@@ -606,6 +778,7 @@ export default tseslint.config([
     "framer-motion": "^12.23.12",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-router-dom": "^7.8.0",
     "three": "^0.179.1"
   },
   "devDependencies": {
@@ -638,75 +811,147 @@ export default {
 </file>
 
 <file path="README.md">
-# React + TypeScript + Vite
+# 🦈 3D Shark Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An immersive 3D portfolio website featuring a swimming shark in an ocean environment, built with React, Three.js, and TypeScript.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Interactive 3D Scene** - Realistic shark swimming animation with physics-based movement
+- **Ocean Environment** - Dynamic underwater atmosphere with gradient lighting
+- **Responsive Design** - Optimized for desktop and mobile devices
+- **Smooth Performance** - 60fps animations with efficient rendering
+- **Professional Portfolio Content** - Showcasing full-stack development experience
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Frontend**: React 19, TypeScript
+- **3D Graphics**: Three.js, React Three Fiber, React Three Drei
+- **Styling**: Tailwind CSS
+- **Build Tool**: Vite
+- **Animation**: Framer Motion
+- **Linting**: ESLint with TypeScript support
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🚀 Quick Start
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/portfolio-3d.git
+cd portfolio-3d
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open [http://localhost:5173](http://localhost:5173) to view in browser.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 📁 Project Structure
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/
+│   ├── 3d/
+│   │   ├── Ocean.tsx      # 3D ocean environment
+│   │   └── Shark.tsx      # Animated shark model
+│   └── PortfolioContent.tsx # Portfolio information overlay
+├── App.tsx                # Main application component
+└── main.tsx              # Application entry point
+```
+
+## 🎯 Key Features Implemented
+
+### 3D Shark Animation
+- Realistic swimming patterns with physics-based movement
+- Boundary detection to keep shark visible
+- Smooth orientation changes and banking effects
+- Mobile-optimized performance
+
+### Ocean Environment
+- Gradient background simulating ocean depths
+- Dynamic lighting with ambient and directional lights
+- Environment mapping for realistic reflections
+- Optional camera following system
+
+### Portfolio Showcase
+- Professional experience summary (3+ years)
+- Technology stack highlighting
+- Multilingual capabilities display
+- Industry experience across manufacturing, healthcare, retail, finance
+
+## 🔧 Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
+
+## 📱 Mobile Optimization
+
+- Responsive layout with Tailwind CSS breakpoints
+- Touch-friendly interactions
+- Optimized 3D performance for mobile devices
+- Prevented unwanted zoom behaviors
+
+## 🎨 Customization
+
+### Shark Behavior
+Modify shark movement in `src/components/3d/Shark.tsx`:
+- `velocity` - Swimming speed
+- `SAFE_BOUNDS` - Movement boundaries
+- Animation timing and smoothness
+
+### Ocean Appearance
+Customize ocean environment in `src/components/3d/Ocean.tsx`:
+- Background gradient colors
+- Lighting setup
+- Camera positioning
+
+### Portfolio Content
+Update personal information in `src/components/PortfolioContent.tsx`:
+- Professional experience
+- Skills and technologies
+- Contact information
+
+## 🚀 Deployment
+
+### Build for production:
+```bash
+npm run build
+```
+
+### Deploy to platforms:
+- **Vercel**: Connect GitHub repo for automatic deployments
+- **Netlify**: Drag and drop `dist` folder or connect repository
+- **GitHub Pages**: Use `gh-pages` package for easy deployment
+
+## 🔮 Future Enhancements
+
+- [ ] Additional marine life and underwater effects
+- [ ] Interactive project showcase with 3D elements
+- [ ] Sound effects and ambient ocean audio
+- [ ] Particle systems for bubbles and water effects
+- [ ] Multiple shark species with different behaviors
+
+## 🤝 Contributing
+
+Feel free to fork this project and submit pull requests for improvements!
+
+## 📄 License
+
+MIT License - feel free to use this code for your own portfolio projects.
+
+---
+
+**Built with ❤️ by Kai** | Full-Stack Engineer specializing in React and Web3
 </file>
 
 <file path="tailwind.config.js">
